@@ -1,12 +1,97 @@
 {
-  "rev": 1,
+  "rev": 19,
   "yayasan": "Yayasan Tangan Pengharapan",
-  "logo": "",
-  "koordinator": [],
-  "korwil": [],
-  "flc": [],
-  "pengumuman": [],
+  "logo": "data:image/jpeg;base64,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",
+  "koordinator": [
+    {
+      "id": "amx4bj4f98pcku",
+      "nama": "Denaya Elsa Enjelina",
+      "wa": "+62 822-7162-7439",
+      "wilayah": "Nias Selatan"
+    }
+  ],
+  "korwil": [
+    {
+      "id": "amx4bkfo1q3r33",
+      "nama": "Tipe Rosanti Faot",
+      "wa": "+62 852-3198-7089",
+      "wilayah": "Nias Selatan"
+    }
+  ],
+  "flc": [
+    {
+      "id": "amx4b0kmp7ha9f",
+      "nama": "Orahuahili",
+      "wilayah": "Nias Selatan"
+    },
+    {
+      "id": "amx4bagxwtbbkd",
+      "nama": "Fadorohili",
+      "wilayah": "Nias Selatan"
+    },
+    {
+      "id": "amx4bb52y4tx1d",
+      "nama": "Hiliamauzula",
+      "wilayah": "Nias Selatan"
+    },
+    {
+      "id": "amx4bblqw6jhqn",
+      "nama": "Hiliwaebu",
+      "wilayah": "Nias Selatan"
+    },
+    {
+      "id": "amx4bbx1suw9js",
+      "nama": "Hiliwosi",
+      "wilayah": "Nias Selatan"
+    },
+    {
+      "id": "amx4bc5n5mi21u",
+      "nama": "Hawauso",
+      "wilayah": "Nias Selatan"
+    },
+    {
+      "id": "amx4bcpaeg87d2",
+      "nama": "Amandraya",
+      "wilayah": "Nias Selatan"
+    },
+    {
+      "id": "amx4bd5gm5newl",
+      "nama": "Hiliorahua Zoi",
+      "wilayah": "Nias Selatan"
+    },
+    {
+      "id": "amx4bdfr6tq9mv",
+      "nama": "Tuhemberua",
+      "wilayah": "Nias Selatan"
+    }
+  ],
+  "pengumuman": [
+    {
+      "id": "amx4b7hqxvhshj",
+      "judul": "Laporan Pendidikan",
+      "isi": "Batas kumpul catatan perkembangan anak tanggal 18",
+      "mulai": "2026-12-01",
+      "sampai": "2026-12-18",
+      "rev": 1796106501972
+    },
+    {
+      "id": "amx4bgw05yrzjz",
+      "judul": "Liburan",
+      "isi": "Turun kota tanggal 16 di teluk dalam",
+      "mulai": "2026-12-01",
+      "sampai": "2026-12-16",
+      "rev": 1796106555656
+    }
+  ],
   "extra": [],
-  "waktu": ["07:30-09:30", "10:00-11:30", "14:00-16:30", "19:00-20:00"],
-  "admin": { "user": "admin", "hash": "ab3889a156fe2f48483fc92c45b8223aca94a8972f9b7386aa0e140201298d9a" }
+  "waktu": [
+    "07:30-09:30",
+    "10:00-11:30",
+    "14:00-16:00",
+    "15:00-17:00"
+  ],
+  "admin": {
+    "user": "admin",
+    "hash": "1a1b59619bbc79b386a3a3b7219e1011d8a418e6600a3f6550a8f2c833a7053d"
+  }
 }
