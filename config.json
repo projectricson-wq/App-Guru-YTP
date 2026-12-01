@@ -1,0 +1,12 @@
+{
+  "rev": 1,
+  "yayasan": "Yayasan Tangan Pengharapan",
+  "logo": "",
+  "koordinator": [],
+  "korwil": [],
+  "flc": [],
+  "pengumuman": [],
+  "extra": [],
+  "waktu": ["07:30-09:30", "10:00-11:30", "14:00-16:30", "19:00-20:00"],
+  "admin": { "user": "admin", "hash": "ab3889a156fe2f48483fc92c45b8223aca94a8972f9b7386aa0e140201298d9a" }
+}
