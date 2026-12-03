@@ -8,3 +8,6 @@
 7. Ikon: icon-192, icon-512, maskable-512 sudah tersedia (logo di zona aman 80%).
 8. Play Store (bila dipakai): tautan kebijakan privasi `https://DOMAIN/privasi.html`, isi Data safety (data tersimpan di perangkat, tidak dikirim ke server), rating konten.
 9. Uji di HP asli: pasang APK, mode pesawat, buka aplikasi, isi jurnal, ekspor Excel dan PDF, uji tombol Kirim WA.
+
+## Rotasi layar
+Manifest memakai `"orientation": "any"`. Di PWABuilder pada bagian Android, set Display ke Standalone dan Orientation ke Default (ikut perangkat), jangan Portrait.

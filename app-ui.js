@@ -109,6 +109,33 @@
     if (t.closest && t.closest('[data-form=profil]')) { readProfil(); if (t.name === 'flc') flcPick(t.value); }
   });
 
+  /* ---------- PASANG APLIKASI ---------- */
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); A.installEvt = e; });
+  window.addEventListener('appinstalled', function () { A.installEvt = null; A.toast('Aplikasi terpasang. Buka dari layar utama HP.'); setTimeout(function () { if (A.rerender) A.rerender(); }, 300); });
+  function isStandalone() { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true || document.referrer.indexOf('android-app://') === 0; } catch (e) { return false; } }
+  function installCard(full) {
+    if (isStandalone()) return full ? '<div class="glass card"><h3>Pasang aplikasi</h3><p class="sub">Aplikasi sudah terpasang di perangkat ini.</p></div>' : '';
+    if (!full) { var d = 0; try { d = +localStorage.getItem('zto_inst_dismiss') || 0; } catch (e) {} if (Date.now() - d < 7 * 864e5) return ''; }
+    return '<div class="glass card"><div class="row"><img src="icon-192.png" alt="" width="52" height="52" style="border-radius:14px;background:#fff"><div class="grow"><b>Pasang di HP</b><div class="sub">Buka lebih cepat dari layar utama, tampil layar penuh, dan jalan tanpa internet.</div></div></div><div class="row wrap" style="margin-top:10px"><button class="btn sm grow" data-a="install">Pasang aplikasi</button>' + (full ? '' : '<button class="btn sm ghost" data-a="instlater">Nanti</button>') + '</div></div>';
+  }
+  ACT.instlater = function () { try { localStorage.setItem('zto_inst_dismiss', String(Date.now())); } catch (e) {} A.rerender(); };
+  ACT.install = async function () {
+    if (A.installEvt) {
+      var ev = A.installEvt; A.installEvt = null;
+      try { ev.prompt(); var r = await ev.userChoice; A.toast(r && r.outcome === 'accepted' ? 'Memasang aplikasi...' : 'Pemasangan dibatalkan.'); } catch (e) { installGuide(); }
+      return;
+    }
+    installGuide();
+  };
+  function installGuide() {
+    var ua = navigator.userAgent || '', ios = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), and = /android/i.test(ua), inapp = /FBAN|FBAV|Instagram|Line\/|WhatsApp|; wv\)/i.test(ua);
+    var steps = ios ? ['Buka alamat aplikasi di <b>Safari</b> (bukan dari dalam WhatsApp).', 'Ketuk tombol <b>Bagikan</b> (kotak dengan panah ke atas).', 'Pilih <b>Tambah ke Layar Utama</b>, lalu ketuk <b>Tambah</b>.', 'Buka aplikasi dari ikon di layar utama.']
+      : and ? ['Buka alamat aplikasi di <b>Chrome</b>.', 'Ketuk menu <b>&#8942;</b> (titik tiga di pojok kanan atas).', 'Pilih <b>Pasang aplikasi</b> atau <b>Tambahkan ke layar utama</b>, lalu ketuk <b>Pasang</b>.', 'Buka aplikasi dari ikon di layar utama atau laci aplikasi.']
+      : ['Buka alamat aplikasi di <b>Chrome</b> atau <b>Edge</b>.', 'Klik ikon <b>Pasang</b> di sebelah kanan kolom alamat, atau menu &#8942; lalu <b>Pasang Guru FLC</b>.', 'Buka aplikasi dari ikon di desktop atau menu Start.'];
+    A.sheet('<h3>Cara memasang aplikasi</h3>' + (inapp ? '<div class="notif unread"><b>Kamu sedang membuka dari dalam aplikasi lain.</b><div class="sub">Ketuk menu &#8942; lalu pilih <b>Buka di Chrome</b> (atau Safari), baru pasang.</div></div>' : '') + '<ol style="padding-left:20px;line-height:1.7">' + steps.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ol>' + (ios ? '<div class="notif"><b>Penting untuk iPhone:</b><div class="sub">Pasang dulu sebelum mengisi data. Data di Safari dan di aplikasi layar utama tersimpan terpisah.</div></div>' : '') + '<button class="btn block" style="margin-top:14px" data-a="closetop">Mengerti</button>');
+  }
+  ACT.closetop = function () { A.closeTop(); };
+
   /* ---------- BERANDA ---------- */
   function chartMonths() {
     var out = [], ym = ctx.ym0 || A.iso().slice(0, 7);
@@ -152,12 +179,12 @@
     var hero = '<div class="glass hero card"><div class="row"><div class="grow"><div class="sub" id="clock">' + tglIndo(today) + ' &middot; ' + A.p2(now.getHours()) + '.' + A.p2(now.getMinutes()) + '</div><h2>' + h(ph.head) + '</h2></div>' + avatar() + '</div><p>' + h(ph.body) + '</p>' + (ph.prompt ? '<p style="font-weight:700">' + h(ph.prompt) + '</p>' : '') + '<div class="muted" style="margin-top:8px"><button class="btn sm ghost" data-a="phr" style="color:#fff;background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.3)">Kalimat lain</button></div></div>';
     var tasks = [['agenda', 'Agenda ' + Z.BULAN[+ym.slice(5) - 1], A.wasSent('agenda', ym), '#/agenda'], ['rab', 'RAB', S.rab.length && S.rab.every(function (r) { return A.wasSent('rab', r.id); }), '#/anggaran'], ['lpj', 'LPJ', S.lpj.length && S.lpj.every(function (r) { return A.wasSent('lpj', r.id); }), '#/anggaran']];
     return '<div class="top"><div class="grow"><div class="brandbox"><img src="' + h(A.cfg.logo || 'logo-yayasan.jpg') + '" alt="Tangan Pengharapan"></div><div class="muted" style="margin-top:4px">Guru FLC ' + h(P.flc || '') + (P.wilayah ? ' &middot; ' + h(P.wilayah) : '') + '</div></div><button class="ibtn" data-a="notif" aria-label="Notifikasi">' + ico('bell') + (un ? '<span class="badge">' + un + '</span>' : '') + '</button></div>' +
-      hero + '<div class="glass card">' + todayCard + '</div>' +
+      hero + installCard(false) + '<div class="glass card">' + todayCard + '</div>' +
       '<div class="grid3"><div class="glass stat"><b>' + st.ajar + '</b><span>Hari mengajar</span></div><div class="glass stat"><b>' + st.libur + '</b><span>Hari libur</span></div><div class="glass stat"><b>' + (st.rata || 0) + '</b><span>Rata hadir</span></div></div>' +
-      '<div class="glass card"><div class="row between"><h3>Grafik 6 bulan</h3><span class="pill g">Runtun ' + strk + ' hari</span></div>' + chartHtml() + '</div>' +
-      '<div class="glass card"><h3>Tugas bulan ini</h3><div class="list" style="margin-top:6px">' + tasks.map(function (t) { return '<a class="item row between" style="text-decoration:none;color:inherit" href="' + t[3] + '"><span>' + t[1] + '</span><span class="pill ' + (t[2] ? 'g' : 'o') + '">' + (t[2] ? 'Sudah dikirim' : 'Belum dikirim') + '</span></a>'; }).join('') + '</div></div>' +
+      '<div class="cols"><div class="glass card"><div class="row between"><h3>Grafik 6 bulan</h3><span class="pill g">Runtun ' + strk + ' hari</span></div>' + chartHtml() + '</div>' +
+      '<div class="glass card"><h3>Tugas bulan ini</h3><div class="list" style="margin-top:6px">' + tasks.map(function (t) { return '<a class="item row between" style="text-decoration:none;color:inherit" href="' + t[3] + '"><span>' + t[1] + '</span><span class="pill ' + (t[2] ? 'g' : 'o') + '">' + (t[2] ? 'Sudah dikirim' : 'Belum dikirim') + '</span></a>'; }).join('') + '</div></div></div>' +
       '<div class="grid2"><a class="btn ghost" href="#/agenda">Agenda mengajar</a><a class="btn ghost" href="#/anggaran">RAB dan LPJ</a><a class="btn ghost" href="#/anak">Data anak</a><button class="btn ghost" data-a="notif">Notifikasi' + (un ? ' (' + un + ')' : '') + '</button></div>' +
-      '<p class="muted" style="text-align:center;margin-top:22px"><span data-a="secret" style="padding:10px;display:inline-block">Zero To One &middot; v1.0.5</span><br>Data tersimpan di HP ini dan bisa dipakai tanpa internet.</p>';
+      '<p class="muted" style="text-align:center;margin-top:22px"><span data-a="secret" style="padding:10px;display:inline-block">Zero To One &middot; v1.0.6</span><br>Data tersimpan di HP ini dan bisa dipakai tanpa internet.</p>';
   };
   ACT.phr = function () { if (ctx.ph) S.stat.lastKey = ctx.ph.key; ctx.phrase++; ctx.ph = null; render(); };
   ACT.notif = function () {
@@ -385,14 +412,14 @@
   ACT.foto = function () { var i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.onchange = async function () { if (!i.files[0]) return; try { var p = await A.compress(i.files[0], 256, 0.85); S.profile.foto = p.data; A.save(); A.toast('Foto profil diperbarui'); A.rerender(); } catch (e) { A.toast('Foto tidak bisa dibaca.'); } }; i.click(); };
   ACT.delfoto = function () { S.profile.foto = ''; A.save(); A.rerender(); };
   V.welcome = function () {
-    return '<div style="text-align:center;margin:20px 0 6px"><div class="brandbox" style="display:inline-block;padding:8px 14px"><img src="' + h(A.cfg.logo || 'logo-yayasan.jpg') + '" alt="Tangan Pengharapan" style="height:84px"></div><div class="large" style="margin-top:12px">Selamat datang</div><p class="sub" style="margin-top:6px">Isi profil dulu ya. Data ini dipakai otomatis di agenda, RAB, dan LPJ.</p></div><div class="glass card" data-form="profil">' + profilFields(true) + '<button class="btn block" style="margin-top:16px" data-a="startapp">Mulai memakai</button></div>';
+    return '<div style="text-align:center;margin:20px 0 6px"><div class="brandbox" style="display:inline-block;padding:8px 14px"><img src="' + h(A.cfg.logo || 'logo-yayasan.jpg') + '" alt="Tangan Pengharapan" style="height:84px"></div><div class="large" style="margin-top:12px">Selamat datang</div><p class="sub" style="margin-top:6px">Isi profil dulu ya. Data ini dipakai otomatis di agenda, RAB, dan LPJ.</p></div>' + installCard(true) + '<div class="glass card" data-form="profil">' + profilFields(true) + '<button class="btn block" style="margin-top:16px" data-a="startapp">Mulai memakai</button></div>';
   };
   ACT.startapp = function () { readProfil(); var P = S.profile; if (!P.nama || !P.flc) return A.toast('Nama lengkap dan nama FLC wajib diisi.'); if (!P.panggilan) P.panggilan = P.nama.split(' ')[0]; P.onboarded = true; A.save(); location.hash = '#/home'; render(); };
   V.profil = function () {
     var P = S.profile, own = S.kontak;
     return '<div class="top"><div><div class="large">Profil</div><div class="sub">Tersimpan otomatis</div></div></div>' +
       '<div class="glass card"><div class="row">' + avatar(64) + '<div class="grow"><b>' + h(P.nama) + '</b><div class="muted">' + h(P.flc) + '</div></div></div><div class="row wrap" style="margin-top:10px"><button class="btn sm" data-a="foto">' + (P.foto ? 'Ganti foto' : 'Tambah foto') + '</button>' + (P.foto ? '<button class="btn sm ghost" data-a="delfoto">Hapus foto</button>' : '') + '</div></div>' +
-      '<div class="glass card" data-form="profil">' + profilFields(false) + '</div>' +
+      installCard(true) + '<div class="glass card" data-form="profil">' + profilFields(false) + '</div>' +
       (own.length ? '<div class="glass card"><h3>Kontak saya</h3><div class="list">' + own.map(function (c) { return '<div class="item row between"><div class="grow"><b>' + h(c.nama) + '</b><div class="muted">' + (c.peran === 'koor' ? 'Koordinator Pendidikan' : 'Koordinator Wilayah') + ' &middot; +' + h(A.normWa(c.wa)) + '</div></div><button class="btn sm ghost" data-a="delk" data-v="' + h(c.id) + '">Hapus</button></div>'; }).join('') + '</div></div>' : '') +
       '<div class="glass card"><h3>Pengingat</h3><p class="sub">Notifikasi pengingat mengisi jurnal. Muncul saat aplikasi terbuka atau berjalan di latar belakang, tergantung HP.</p>' +
       '<label class="row" style="margin-top:10px"><input type="checkbox" style="width:22px;min-height:22px;margin:0" data-a="remind" ' + (P.remind.on ? 'checked' : '') + '><span>Ingatkan saya mengisi jurnal</span></label>' + '<label class="f">Jam pengingat<input type="time" name="rtime" value="' + h(P.remind.time) + '" data-a="rtime"></label></div>' +

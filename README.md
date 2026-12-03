@@ -25,3 +25,6 @@ Di Beranda, ketuk tulisan "Zero To One - v1.0" di bagian bawah 5 kali dalam 2,5 
 
 ## Kirim WhatsApp
 Aplikasi mengunduh file (Excel/PDF sesuai pilihan) lalu membuka wa.me ke nomor tujuan dengan pesan siap kirim. WhatsApp tidak mengizinkan lampiran otomatis lewat tautan, jadi guru melampirkan file dari Unduhan (ikon klip > Dokumen), atau memakai tombol Bagikan file.
+
+## Memperbarui aplikasi (tanpa menyentuh config.json)
+Gunakan ZIP `Guru_FLC_UPDATE_*.zip`: isinya semua file aplikasi KECUALI `config.json`. Ekstrak lalu unggah semua isinya ke repo (Add file > Upload files), GitHub menimpa file bernama sama. Data guru dan pengaturan admin aman. Cek versi di teks kecil bagian bawah Beranda.

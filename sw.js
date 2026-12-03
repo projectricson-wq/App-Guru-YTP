@@ -1,4 +1,4 @@
-const V='guru-flc-v1.0.5';
+const V='guru-flc-v1.0.6';
 const FILES=['./','index.html','style.css','core.js','xlsx.js','pdf.js','sheets.js','phrases.js','app-core.js','app-ui.js','app-ui2.js','manifest.json','icon-192.png','icon-512.png','maskable-512.png','apple-touch-icon.png','favicon.png','logo-96.png','logo-yayasan.jpg','offline.html'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
